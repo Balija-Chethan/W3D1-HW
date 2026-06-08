@@ -1,0 +1,123 @@
+create database company_db;
+show databases;
+use company_db;
+create table employees(
+  emp_id int,
+  emp_name varchar(15),
+  dept varchar(10),
+  salary int
+);
+desc employees;
+alter table employees add email varchar(15);
+select*from employees;
+alter table employees add joining_date date;
+desc employees;
+alter table employees modify emp_name varchar(20);
+alter table employees rename column emp_name to employee_name;
+desc employees;
+alter table employees add primary key(emp_id);
+desc employees;
+alter table employees add unique(email);
+alter table employees add constraint chk_salary check (salary>10000);
+rename table employees to employee_details;
+create table departments(
+  dept_id int,
+  dept_name varchar(10)
+);
+desc departments;
+show tables;
+drop table departments;
+show tables;
+drop table employee_details;
+update employees
+set salary=60000
+where emp_id=101;
+update employees
+set department='Sales'
+where emp_id=105;
+update employees
+set email='arun1@gamil.com'
+where emp_id=103;
+update employees
+set salary=salary+5000
+where department='IT';
+update employees
+set salary=salary*1.10
+where department='HR';
+update employees
+set department='Marketing'
+where department='Sales';
+delete from employees where emp_id=110;
+delete from employees where department='Finance';
+insert into employees values
+(110,'Karthik','Finance','karthik@gmail.com',55000),
+(111,'Varun','Finance','varun@gmail.com',60000);
+delete from employees where salary<45000;
+update employees
+set salary=3000
+where department='Marketing';
+delete from employees;
+insert into employees values(101,'Nishi','IT','nishi@gmail.com',65000);
+insert into employees values(102,'Priya','HR','priya@gmail.com',75000);
+insert into employees values
+(103,'Arun','IT','arun@gmail.com',50000),
+(104,'Sarayu','HR','sarayu@gmail.com',55000),
+(105,'Karan','Finance','karan@gmail.com',60000);
+insert into employees values
+(106,'Saran','IT','saran@gmail.com',65000),
+(107,'Sneha','IT','sneha@gmail.com',70000);
+insert into employees values
+(108,'Anitha','HR','anitha@gmail.com',45000),
+(109,'Sowmya','HR','sowmya@gmail.com',52000);
+insert into employees values
+(110,'Karthik','Finance','karthik@gmail.com',55000),
+(111,'Varun','Finance','varun@gmail.com',60000);
+insert into employees values
+(112,'Arjun','Marketing','arjun@gmail.com',48000),
+(113,'Sravya','Marketing','sravya@gmail.com',62000);
+insert into employees values
+(114,'Charan','Sales','charan@gmail.com',43000),
+(115,'Pujitha','Sales','puji@gmail.com',56000);
+select *from employees;
+select emp_name from employees;
+select emp_name,salary from employees;
+select *from employees where department='IT';
+select *from employees where department='HR';
+select *from employees where salary>50000;
+select *from employees where salary<60000;
+select *from employees where salary between 45000 and 60000;
+select *from employees where department='IT' and salary>50000;
+select *from employees where department='HR' or department='Finance';
+select *from employees where not department='HR';
+select *from employees where department in('IT','Finance');
+select *from employees where emp_name like 's%';
+select *from employees where emp_name like '%a';
+select *from employees where emp_name like '%ar%';
+select distinct department from employees;
+select *from employees order by salary asc;
+select *from employees order by salary desc;
+select *from employees order by emp_name;
+select *from employees limit 5;
+select count(*) from employees;
+select sum(salary) from employees;
+select avg(salary) from employees;
+select max(salary) from employees;
+select min(salary) from employees;
+select department,count(*)
+from employees
+group by department;
+select department, sum(salary)
+from employees
+group by department;
+select department, avg(salary)
+from employees
+group by department;
+select department, count(*)
+from employees
+group by department
+having count(*) > 2;
+select department, avg(salary)
+from employees
+group by department
+order by avg(salary) desc
+limit 1;
